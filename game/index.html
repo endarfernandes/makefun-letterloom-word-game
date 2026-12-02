@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LETTERLOOM — Weave Words Into a Tapestry</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Screen 1: how to play -->
+  <section id="screen-title">
+    <div class="loom-mark" aria-hidden="true">🧵</div>
+    <h1 class="brand">LETTERLOOM</h1>
+    <p class="tagline">Weave words into a tapestry — <b>every word must touch the weave.</b></p>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Trace a word</h3>
+        <p>Drag across touching tiles, or just <b>type the letters</b>. Words are 3–8 letters from a list of <b>1,186</b> common words.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>It stays woven</h3>
+        <p>A valid word <b>stays lit</b> in its thread colour, stitched to the grid. The tapestry grows with every word you find.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Touch the weave</h3>
+        <p>Your next word must share a lit tile — each linked word raises the <b>multiplier ×2, ×3…</b> A word that touches nothing breaks the weave and the multiplier resets.</p>
+      </div>
+    </div>
+    <p class="controls">Controls: <b>mouse drag</b> across tiles, or <b>type + Enter</b> &nbsp;·&nbsp; Backspace steps back &nbsp;·&nbsp; Esc clears &nbsp;·&nbsp; 3 minutes on the clock</p>
+    <p class="controls">A fresh twist: words must touch the weave — <b>the tapestry is the score.</b></p>
+    <button class="big" id="btn-start" type="button">Start weaving</button>
+    <p class="fineprint"><span id="word-count">1,186</span> words in the loom · Score = word length × weave multiplier + long-word bonus</p>
+  </section>
+
+  <!-- Screen 2: play -->
+  <section id="screen-play" class="hidden">
+    <div class="hud">
+      <p class="brand-mini">LETTERLOOM</p>
+      <div class="stats">
+        <div class="stat"><div class="label">SCORE</div><div class="value" id="hud-score">0</div></div>
+        <div class="stat"><div class="label">WEAVE</div><div class="value gold" id="hud-multiplier">×1</div></div>
+        <div class="stat"><div class="label">TIME</div><div class="value" id="hud-timer">3:00</div></div>
+        <div class="stat"><div class="label">WORDS</div><div class="value" id="hud-words">0</div></div>
+      </div>
+    </div>
+    <div class="play-row">
+      <div id="board">
+        <div id="grid"></div>
+        <svg id="threads" aria-hidden="true"></svg>
+      </div>
+      <div class="side">
+        <div class="current-word empty" id="current-word">Trace a word…</div>
+        <div class="feedback" id="feedback" data-kind="info">Trace a word — drag across tiles or just type it.</div>
+        <div class="actions">
+          <button class="big" id="btn-submit" type="button">Submit word</button>
+          <button class="ghost" id="btn-clear" type="button">Clear</button>
+        </div>
+        <div class="found">
+          <h2>WOVEN WORDS (<span id="found-count">0</span>)</h2>
+          <ul id="found-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: end of round -->
+  <section id="screen-end" class="hidden">
+    <h1 id="end-title">Time’s up — your tapestry is finished!</h1>
+    <div class="end-label">FINAL SCORE</div>
+    <div id="end-score">0</div>
+    <div class="end-stats">
+      <span id="end-best">Best weave: 0 words in a row</span>
+      <span id="end-breaks">Never broke the weave — flawless!</span>
+    </div>
+    <div class="end-row">
+      <div id="end-tapestry" aria-label="Finished tapestry"></div>
+      <div class="end-words">
+        <h2>WORDS FOUND</h2>
+        <ul id="end-words"></ul>
+      </div>
+    </div>
+    <button class="big" id="btn-again" type="button">Play again</button>
+  </section>
+
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
